@@ -1,0 +1,9 @@
+node_modules/
+gen/
+dist/
+*.db
+.env
+default-env.json
+.cds-services.json
+*.log
+.DS_Store

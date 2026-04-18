@@ -1,0 +1,50 @@
+<mvc:View
+    controllerName="p2p.app.controller.PRList"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns:core="sap.ui.core">
+    <Page title="Purchase Requisitions" showNavButton="true" navButtonPress=".onNavBack">
+        <headerContent>
+            <Button icon="sap-icon://add" text="Create" type="Emphasized" press=".onCreate"/>
+        </headerContent>
+        <content>
+            <Table id="tbl"
+                   items="{path: '/PurchaseRequisitions', parameters: {$count: true}}"
+                   growing="true" growingThreshold="25" mode="SingleSelectMaster"
+                   itemPress=".onOpen">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="{= ${/PurchaseRequisitions/$count} !== undefined ? 'Total: ' + ${/PurchaseRequisitions/$count} : ''}"/>
+                        <ToolbarSpacer/>
+                        <SearchField width="20rem" liveChange=".onSearch" placeholder="Search PR number, material, vendor"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="PR #"/></Column>
+                    <Column><Text text="Material"/></Column>
+                    <Column hAlign="End"><Text text="Qty"/></Column>
+                    <Column><Text text="Vendor"/></Column>
+                    <Column><Text text="Requested By"/></Column>
+                    <Column><Text text="Needed By"/></Column>
+                    <Column><Text text="Status"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press=".onOpen">
+                        <cells>
+                            <ObjectIdentifier title="{prNumber}"/>
+                            <Text text="{materialName}"/>
+                            <ObjectNumber number="{quantity}"/>
+                            <Text text="{vendorName}"/>
+                            <Text text="{requestedBy}"/>
+                            <Text text="{path: 'neededBy', type: 'sap.ui.model.odata.type.Date'}"/>
+                            <ObjectStatus text="{status}" state="{
+                                path: 'status',
+                                formatter: '.formatter.statusState'
+                            }"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

@@ -1,0 +1,42 @@
+<mvc:View
+    controllerName="p2p.app.controller.POList"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page title="Purchase Orders" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <Table id="tbl"
+                   items="{path: '/PurchaseOrders', parameters: {$count: true}}"
+                   growing="true" growingThreshold="25" mode="SingleSelectMaster">
+                <headerToolbar>
+                    <OverflowToolbar>
+                        <Title text="{= 'Total: ' + (${/PurchaseOrders/$count} || 0)}"/>
+                        <ToolbarSpacer/>
+                        <SearchField width="20rem" liveChange=".onSearch"/>
+                    </OverflowToolbar>
+                </headerToolbar>
+                <columns>
+                    <Column><Text text="PO #"/></Column>
+                    <Column><Text text="Vendor"/></Column>
+                    <Column><Text text="Material"/></Column>
+                    <Column hAlign="End"><Text text="Qty"/></Column>
+                    <Column hAlign="End"><Text text="Unit Price"/></Column>
+                    <Column hAlign="End"><Text text="Total"/></Column>
+                    <Column><Text text="Status"/></Column>
+                </columns>
+                <items>
+                    <ColumnListItem type="Navigation" press=".onOpen">
+                        <cells>
+                            <ObjectIdentifier title="{poNumber}"/>
+                            <Text text="{vendorName}"/>
+                            <Text text="{materialName}"/>
+                            <ObjectNumber number="{quantity}"/>
+                            <ObjectNumber number="{unitPrice}" unit="USD"/>
+                            <ObjectNumber number="{totalAmount}" unit="USD" emphasized="true"/>
+                            <ObjectStatus text="{status}" state="{path:'status', formatter:'.formatter.statusState'}"/>
+                        </cells>
+                    </ColumnListItem>
+                </items>
+            </Table>
+        </content>
+    </Page>
+</mvc:View>

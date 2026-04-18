@@ -1,0 +1,48 @@
+<mvc:View
+    controllerName="p2p.app.controller.Home"
+    xmlns="sap.m"
+    xmlns:f="sap.f"
+    xmlns:mvc="sap.ui.core.mvc">
+    <Page title="{i18n>appTitle}" showHeader="true">
+        <headerContent>
+            <Button icon="sap-icon://refresh" press=".onRefresh" tooltip="Refresh KPIs"/>
+            <Button icon="sap-icon://home" text="Launchpad" press=".onLaunchpad"/>
+        </headerContent>
+        <content>
+            <VBox class="sapUiLargeMargin">
+                <Title text="Welcome to Procure-to-Pay" level="H2"/>
+                <Text text="End-to-end procurement on SAP BTP — Requisition → Order → Receipt → Invoice → Payment" class="sapUiSmallMarginBottom"/>
+                <HBox wrap="Wrap" class="sapUiMediumMarginTop">
+                    <GenericTile class="sapUiTinyMargin" header="Open PRs"     subheader="Purchase Requisitions" press=".onNav" tooltip="PurchaseRequisitions">
+                        <TileContent><NumericContent value="{kpi>/openPRs}" valueColor="Good" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Open POs"     subheader="Purchase Orders"       press=".onNav" tooltip="PurchaseOrders">
+                        <TileContent><NumericContent value="{kpi>/openPOs}" valueColor="Good" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Pending GRs"  subheader="Goods Receipts"        press=".onNav" tooltip="GoodsReceipts">
+                        <TileContent><NumericContent value="{kpi>/pendingGRs}" valueColor="Critical" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Pending Invoices" subheader="Invoice Verification" press=".onNav" tooltip="Invoices">
+                        <TileContent><NumericContent value="{kpi>/pendingInvoices}" valueColor="Critical" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Scheduled Payments" subheader="Payments"        press=".onNav" tooltip="Payments">
+                        <TileContent><NumericContent value="{kpi>/scheduledPayments}" valueColor="Neutral" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Process Flow" subheader="End-to-end audit"       press=".onNav" tooltip="ProcessFlow">
+                        <TileContent><NumericContent indicator="Up" value="Trace" valueColor="Good" withMargin="false"/></TileContent>
+                    </GenericTile>
+                </HBox>
+
+                <Title text="Master Data" level="H3" class="sapUiMediumMarginTop"/>
+                <HBox wrap="Wrap">
+                    <GenericTile class="sapUiTinyMargin" header="Vendors"   press=".onNav" tooltip="Vendors">
+                        <TileContent><NumericContent value="View" withMargin="false"/></TileContent>
+                    </GenericTile>
+                    <GenericTile class="sapUiTinyMargin" header="Materials" press=".onNav" tooltip="Materials">
+                        <TileContent><NumericContent value="View" withMargin="false"/></TileContent>
+                    </GenericTile>
+                </HBox>
+            </VBox>
+        </content>
+    </Page>
+</mvc:View>
